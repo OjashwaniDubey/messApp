@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <title>Messmate — better meals, together</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Messmate home">
+          <span class="brand-mark" aria-hidden="true">m.</span>
+          <span>messmate<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">CAMPUS DINING</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item is-active" data-page="overview">
+            <span class="nav-icon" aria-hidden="true">▦</span> Overview
+          </button>
+          <button class="nav-item" data-page="feedback">
+            <span class="nav-icon" aria-hidden="true">✳</span> Give feedback
+            <span class="nav-dot" aria-hidden="true"></span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-icon" aria-hidden="true">✦</span>
+            <p><strong>Your voice matters.</strong><br>Small feedback can make a better meal.</p>
+          </div>
+          <div class="profile">
+            <div class="avatar">R</div>
+            <div><strong>Riya Sharma</strong><span>Maple Hall · Student</span></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">m.</span> messmate<span class="brand-period">.</span></div>
+          <div class="breadcrumbs"><span>Maple Hall</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="live-status"><span></span> Week of Oct 14</span>
+            <button class="icon-button" aria-label="Notifications">♧<i></i></button>
+            <div class="avatar small-avatar">R</div>
+          </div>
+        </header>
+
+        <section class="page is-visible" id="overview-page" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR MESS, YOUR SAY</div>
+              <h1 id="page-title">Dining insights<span class="heading-period">.</span></h1>
+              <p class="page-subtitle">A little feedback goes a long way. Here's how we're doing this week.</p>
+            </div>
+            <button class="button button-dark" data-go-feedback><span>＋</span> Give feedback</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Overall rating</span><span class="stat-icon star-icon">★</span></div>
+              <div class="stat-value"><span id="average-rating">4.2</span><span class="out-of">/ 5</span></div>
+              <div class="stat-foot"><span class="trend-up">↗ <span id="rating-change">0.3</span></span> vs. last week</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Responses</span><span class="stat-icon response-icon">↗</span></div>
+              <div class="stat-value" id="response-count">248</div>
+              <div class="stat-foot"><span class="trend-neutral">↑ 12%</span> participation this week</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Top rated meal</span><span class="stat-icon meal-icon">✳</span></div>
+              <div class="stat-value meal-stat" id="top-meal">Paneer bowl</div>
+              <div class="stat-foot"><span class="trend-up">★ <span id="top-meal-rating">4.8</span></span> Wednesday lunch</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Needs a little love</span><span class="stat-icon heart-icon">♡</span></div>
+              <div class="stat-value meal-stat" id="needs-love">Breakfast</div>
+              <div class="stat-foot"><span class="trend-warn">↓ <span id="needs-love-rating">3.6</span></span> room to improve</div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel chart-panel" aria-labelledby="chart-title">
+              <div class="panel-heading">
+                <div><h2 id="chart-title">Meal satisfaction</h2><p>Ratings across the week</p></div>
+                <div class="chart-legend"><span></span> This week</div>
+              </div>
+              <div class="chart-summary"><strong id="chart-average">4.2</strong><span>average rating</span><span class="chart-summary-change">↗ 0.3</span></div>
+              <div class="chart-wrap">
+                <div class="chart-y-labels" aria-hidden="true"><span>5.0</span><span>4.0</span><span>3.0</span></div>
+                <div class="chart-inner">
+                  <div class="chart-gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <svg class="chart-svg" viewBox="0 0 700 190" role="img" aria-label="Average meal ratings trend: Monday 3.9, Tuesday 4.1, Wednesday 4.7, Thursday 4.2, Friday 4.4, Saturday 4.0, Sunday 4.3" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0%" stop-color="#7e9a71" stop-opacity=".22"></stop>
+                        <stop offset="100%" stop-color="#7e9a71" stop-opacity="0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path class="chart-area" d="M0 124 L116 108 L233 42 L350 91 L466 74 L583 105 L700 82 L700 190 L0 190 Z"></path>
+                    <path class="chart-line" d="M0 124 L116 108 L233 42 L350 91 L466 74 L583 105 L700 82"></path>
+                    <g class="chart-points">
+                      <circle cx="0" cy="124" r="4"></circle><circle cx="116" cy="108" r="4"></circle><circle cx="233" cy="42" r="5"></circle><circle cx="350" cy="91" r="4"></circle><circle cx="466" cy="74" r="4"></circle><circle cx="583" cy="105" r="4"></circle><circle cx="700" cy="82" r="4"></circle>
+                    </g>
+                  </svg>
+                  <div class="chart-x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                </div>
+              </div>
+              <div class="chart-callout"><span class="callout-spark">✦</span><span><strong>Wednesday was a hit!</strong> The paneer bowl scored 4.8 stars.</span></div>
+            </section>
+
+            <section class="panel issues-panel" aria-labelledby="issues-title">
+              <div class="panel-heading">
+                <div><h2 id="issues-title">What students are saying</h2><p>Most mentioned this week</p></div>
+                <button class="more-button" aria-label="More feedback options">···</button>
+              </div>
+              <div class="issue-list">
+                <div class="issue-row"><div class="issue-icon issue-warm">◒</div><div class="issue-info"><strong>Food could be warmer</strong><span>Temperature</span></div><div class="issue-count"><strong id="issue-warm-count">32</strong><span>mentions</span></div></div>
+                <div class="issue-row"><div class="issue-icon issue-variety">◉</div><div class="issue-info"><strong>More variety, please</strong><span>Menu variety</span></div><div class="issue-count"><strong id="issue-variety-count">24</strong><span>mentions</span></div></div>
+                <div class="issue-row"><div class="issue-icon issue-spice">♨</div><div class="issue-info"><strong>A little too spicy</strong><span>Taste</span></div><div class="issue-count"><strong id="issue-spice-count">18</strong><span>mentions</span></div></div>
+              </div>
+              <div class="issues-footer"><span class="tiny-avatars"><i>R</i><i>A</i><i>M</i><i>+</i></span><span>Based on <strong id="issue-response-count">74 responses</strong></span></div>
+            </section>
+          </div>
+
+          <div class="bottom-grid">
+            <section class="panel meals-panel" aria-labelledby="meals-title">
+              <div class="panel-heading">
+                <div><h2 id="meals-title">This week's meals</h2><p>See how each meal is landing</p></div>
+                <button class="text-button" data-go-feedback>Rate a meal <span>↗</span></button>
+              </div>
+              <div class="meal-table-wrap">
+                <table>
+                  <thead><tr><th>MEAL</th><th>DAY</th><th>RATING</th><th>RESPONSES</th><th></th></tr></thead>
+                  <tbody id="meal-table-body">
+                    <tr><td><span class="meal-emoji">🍲</span><strong>Paneer bowl</strong></td><td>Wed · Lunch</td><td><span class="rating-pill">★ 4.8</span></td><td>42</td><td><span class="status-dot"></span></td></tr>
+                    <tr><td><span class="meal-emoji">🥘</span><strong>Veg biryani</strong></td><td>Fri · Dinner</td><td><span class="rating-pill">★ 4.5</span></td><td>38</td><td><span class="status-dot"></span></td></tr>
+                    <tr><td><span class="meal-emoji">🥗</span><strong>Dal &amp; rice</strong></td><td>Mon · Lunch</td><td><span class="rating-pill">★ 4.1</span></td><td>36</td><td><span class="status-dot"></span></td></tr>
+                    <tr><td><span class="meal-emoji">🍞</span><strong>Morning poha</strong></td><td>Thu · Breakfast</td><td><span class="rating-pill rating-low">★ 3.6</span></td><td>29</td><td><span class="status-dot status-dot-warn"></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer"><span>Showing 4 of 21 meals</span><button class="table-link" data-go-feedback>Share feedback <span>→</span></button></div>
+            </section>
+            <section class="panel changes-panel" aria-labelledby="changes-title">
+              <div class="panel-heading">
+                <div><h2 id="changes-title">You said, we changed</h2><p>Small steps, better meals</p></div>
+                <button class="add-change-button" id="open-change-form" aria-label="Add a change">＋</button>
+              </div>
+              <div id="change-list" class="change-list">
+                <article class="change-item"><span class="change-line"></span><div class="change-date">OCT 16 <span>·</span> MENU UPDATE</div><strong>More fruit at breakfast</strong><p>Added seasonal fruit after your suggestions.</p><div class="change-impact"><span>Breakfast rating</span><strong>↗ 3.6 <span>to</span> 4.1</strong></div></article>
+                <article class="change-item"><span class="change-line"></span><div class="change-date">OCT 12 <span>·</span> KITCHEN UPDATE</div><strong>Hotter serving trays</strong><p>Adjusted serving times to keep food warm.</p><div class="change-impact"><span>Temperature mentions</span><strong>↘ 18% <span>this week</span></strong></div></article>
+              </div>
+              <form id="change-form" class="change-form" hidden>
+                <label for="change-title">What changed?</label>
+                <input id="change-title" maxlength="72" placeholder="e.g. Added more breakfast options" required>
+                <label for="change-detail">Tell students a little more</label>
+                <textarea id="change-detail" rows="2" maxlength="140" placeholder="What did the committee do?"></textarea>
+                <div class="form-actions"><button type="button" class="button button-quiet" id="cancel-change">Cancel</button><button type="submit" class="button button-dark">Post update</button></div>
+              </form>
+            </section>
+          </div>
+          <footer class="page-footer"><span>Made for a happier mess <span class="footer-heart">♥</span></span><span>Feedback is anonymous · Updated just now</span></footer>
+        </section>
+
+        <section class="page feedback-page" id="feedback-page" aria-labelledby="feedback-title" hidden>
+          <div class="page-heading feedback-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> A BETTER MEAL STARTS HERE</div>
+              <h1 id="feedback-title">How was your meal<span class="heading-period">?</span></h1>
+              <p class="page-subtitle">Your feedback is anonymous and helps the mess committee make things better.</p>
+            </div>
+            <button class="text-button back-button" data-go-overview><span>←</span> Back to insights</button>
+          </div>
+          <div class="feedback-layout">
+            <form id="feedback-form" class="panel feedback-card">
+              <div class="form-section">
+                <div class="section-number">01</div>
+                <div class="feedback-section-body">
+                  <h2>Which meal did you have?</h2><p>Pick the meal you'd like to rate.</p>
+                  <div class="meal-choice-grid">
+                    <label class="meal-choice"><input type="radio" name="meal" value="Breakfast" required><span class="meal-choice-inner"><span>🌤️</span><strong>Breakfast</strong><small>7:30 – 9:30 am</small></span></label>
+                    <label class="meal-choice"><input type="radio" name="meal" value="Lunch"><span class="meal-choice-inner"><span>☀️</span><strong>Lunch</strong><small>12:00 – 2:00 pm</small></span></label>
+                    <label class="meal-choice"><input type="radio" name="meal" value="Dinner"><span class="meal-choice-inner"><span>🌙</span><strong>Dinner</strong><small>7:00 – 9:00 pm</small></span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-section rating-section">
+                <div class="section-number">02</div>
+                <div class="feedback-section-body">
+                  <h2>How was it overall?</h2><p>Be honest, every rating helps.</p>
+                  <div class="star-picker" role="radiogroup" aria-label="Overall meal rating">
+                    <button type="button" class="star-button" data-rating="1" aria-label="1 star">★</button>
+                    <button type="button" class="star-button" data-rating="2" aria-label="2 stars">★</button>
+                    <button type="button" class="star-button" data-rating="3" aria-label="3 stars">★</button>
+                    <button type="button" class="star-button" data-rating="4" aria-label="4 stars">★</button>
+                    <button type="button" class="star-button" data-rating="5" aria-label="5 stars">★</button>
+                    <span id="rating-label">Tap a star</span>
+                  </div>
+                  <input type="hidden" name="rating" id="rating-value" required>
+                </div>
+              </div>
+              <div class="form-section tags-section">
+                <div class="section-number">03</div>
+                <div class="feedback-section-body">
+                  <h2>Anything we should know?</h2><p>Pick any that apply <span class="optional-label">· optional</span></p>
+                  <div class="tag-picker">
+                    <label><input type="checkbox" name="issues" value="Could be warmer"><span>🌡 &nbsp;Could be warmer</span></label>
+                    <label><input type="checkbox" name="issues" value="More variety"><span>🥗 &nbsp;More variety</span></label>
+                    <label><input type="checkbox" name="issues" value="Too spicy"><span>🌶 &nbsp;Too spicy</span></label>
+                    <label><input type="checkbox" name="issues" value="Portion size"><span>🍽 &nbsp;Portion size</span></label>
+                    <label><input type="checkbox" name="issues" value="Taste"><span>😋 &nbsp;Taste</span></label>
+                    <label><input type="checkbox" name="issues" value="All good"><span>✨ &nbsp;All good</span></label>
+                  </div>
+                  <label class="comment-label" for="comment">A little more detail <span class="optional-label">· optional</span></label>
+                  <textarea id="comment" name="comment" maxlength="240" rows="3" placeholder="What did you enjoy, or what could be better?"></textarea>
+                  <div class="char-count"><span id="char-count">0</span>/240</div>
+                </div>
+              </div>
+              <div class="feedback-submit">
+                <span><span class="lock-icon">⌑</span> Your response is anonymous</span>
+                <button type="submit" class="button button-dark submit-button">Send feedback <span>→</span></button>
+              </div>
+            </form>
+            <aside class="feedback-aside">
+              <div class="aside-illustration" aria-hidden="true"><span class="plate-outer"><span class="plate-inner"><i>✿</i></span></span><span class="spark spark-one">✦</span><span class="spark spark-two">✳</span><span class="spark spark-three">·</span></div>
+              <div class="aside-note">
+                <div class="aside-note-icon">✦</div>
+                <h3>Good things happen when we listen.</h3>
+                <p>Last month, your feedback helped us add fresh fruit to breakfast and switch up the Friday menu.</p>
+                <div class="note-attribution"><span class="committee-avatar">M</span><span>Maple Hall mess committee</span></div>
+              </div>
+              <div class="privacy-note"><span>♧</span><p><strong>Your privacy matters.</strong><br>Feedback is shared with the committee without your name or student ID.</p></div>
+            </aside>
+          </div>
+          <footer class="page-footer"><span>Made for a happier mess <span class="footer-heart">♥</span></span><span>Thanks for helping us improve</span></footer>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
