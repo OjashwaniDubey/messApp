@@ -1,46 +1,18 @@
-const STORAGE_KEYS = {
-  feedback: "messmate-feedback-v1",
-  changes: "messmate-changes-v1",
-};
-
-const sampleFeedback = [
-  { meal: "Lunch", rating: 4, issues: ["Could be warmer"], date: "2026-10-14" },
-  { meal: "Lunch", rating: 5, issues: [], date: "2026-10-14" },
-  { meal: "Dinner", rating: 4, issues: ["More variety"], date: "2026-10-15" },
-  { meal: "Breakfast", rating: 3, issues: ["Could be warmer", "More variety"], date: "2026-10-15" },
-  { meal: "Lunch", rating: 5, issues: [], date: "2026-10-15" },
-  { meal: "Dinner", rating: 4, issues: ["Too spicy"], date: "2026-10-16" },
-  { meal: "Breakfast", rating: 4, issues: ["Could be warmer"], date: "2026-10-16" },
-  { meal: "Lunch", rating: 5, issues: [], date: "2026-10-16" },
-];
-
 const ratingLabels = ["", "Needs work", "Could be better", "It was okay", "Really good", "Loved it"];
 const feedbackForm = document.querySelector("#feedback-form");
 const toast = document.querySelector("#toast");
 let toastTimer;
+let feedback = [];
+let changes = [];
 
-function readStoredArray(key, fallback) {
-  try {
-    const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : fallback;
-  } catch (error) {
-    console.error(`Unable to read ${key} from local storage.`, error);
-    return fallback;
-  }
-}
-
-let feedback = readStoredArray(STORAGE_KEYS.feedback, sampleFeedback);
-let changes = readStoredArray(STORAGE_KEYS.changes, []);
-
-function saveArray(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch (error) {
-    console.error(`Unable to save ${key} to local storage.`, error);
-    showToast("Couldn't save your update on this device. Please try again.");
-    return false;
-  }
+async function apiRequest(path, options = {}) {
+  const response = await fetch(path, {
+    ...options,
+    headers: { "Content-Type": "application/json", ...options.headers },
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "The server could not complete your request.");
+  return data;
 }
 
 function showToast(message) {
@@ -91,7 +63,7 @@ document.querySelector("#comment").addEventListener("input", (event) => {
   document.querySelector("#char-count").textContent = String(event.target.value.length);
 });
 
-feedbackForm.addEventListener("submit", (event) => {
+feedbackForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!feedbackForm.reportValidity()) return;
   const formData = new FormData(feedbackForm);
@@ -100,22 +72,30 @@ feedbackForm.addEventListener("submit", (event) => {
     rating: Number(formData.get("rating")),
     issues: formData.getAll("issues"),
     comment: String(formData.get("comment") || "").trim(),
-    date: new Date().toISOString().slice(0, 10),
   };
-  const updated = [...feedback, entry];
-  if (!saveArray(STORAGE_KEYS.feedback, updated)) return;
-  feedback = updated;
-  feedbackForm.reset();
-  document.querySelectorAll(".star-button").forEach((star) => {
-    star.classList.remove("is-selected");
-    star.removeAttribute("aria-pressed");
-  });
-  document.querySelector("#rating-value").value = "";
-  document.querySelector("#rating-label").textContent = "Tap a star";
-  document.querySelector("#char-count").textContent = "0";
-  showToast("Thanks! Your anonymous feedback helps make meals better.");
-  showPage("overview");
-  renderInsights();
+  const submitButton = feedbackForm.querySelector('[type="submit"]');
+  submitButton.disabled = true;
+  try {
+    feedback.push(await apiRequest("/api/feedback", {
+      method: "POST",
+      body: JSON.stringify(entry),
+    }));
+    feedbackForm.reset();
+    document.querySelectorAll(".star-button").forEach((star) => {
+      star.classList.remove("is-selected");
+      star.removeAttribute("aria-pressed");
+    });
+    document.querySelector("#rating-value").value = "";
+    document.querySelector("#rating-label").textContent = "Tap a star";
+    document.querySelector("#char-count").textContent = "0";
+    showToast("Thanks! Your anonymous feedback helps make meals better.");
+    showPage("overview");
+    renderInsights();
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 const issueMap = {
@@ -130,7 +110,7 @@ function renderInsights() {
   const average = feedback.reduce((sum, entry) => sum + Number(entry.rating || 0), 0) / count;
   document.querySelector("#average-rating").textContent = average.toFixed(1);
   document.querySelector("#chart-average").textContent = average.toFixed(1);
-  document.querySelector("#response-count").textContent = (248 + count - sampleFeedback.length).toLocaleString();
+  document.querySelector("#response-count").textContent = count.toLocaleString();
   document.querySelector("#issue-response-count").textContent = `${feedback.filter((entry) => entry.issues.length > 0).length} responses`;
 
   Object.entries(issueMap).forEach(([issue, selector]) => {
@@ -184,24 +164,41 @@ document.querySelector("#cancel-change").addEventListener("click", () => {
   changeForm.reset();
   changeForm.hidden = true;
 });
-changeForm.addEventListener("submit", (event) => {
+changeForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const title = document.querySelector("#change-title").value.trim();
   const detail = document.querySelector("#change-detail").value.trim();
   if (!title) return;
-  const change = {
-    title,
-    detail,
-    date: new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date()).toUpperCase(),
-  };
-  const updated = [...changes, change];
-  if (!saveArray(STORAGE_KEYS.changes, updated)) return;
-  changes = updated;
-  renderChanges();
-  changeForm.reset();
-  changeForm.hidden = true;
-  showToast("Update posted to the committee feed.");
+  const submitButton = changeForm.querySelector('[type="submit"]');
+  submitButton.disabled = true;
+  try {
+    changes.push(await apiRequest("/api/changes", {
+      method: "POST",
+      body: JSON.stringify({ title, detail }),
+    }));
+    renderChanges();
+    changeForm.reset();
+    changeForm.hidden = true;
+    showToast("Update posted to the committee feed.");
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
-renderInsights();
-renderChanges();
+async function initialize() {
+  try {
+    [feedback, changes] = await Promise.all([
+      apiRequest("/api/feedback"),
+      apiRequest("/api/changes"),
+    ]);
+    renderInsights();
+    renderChanges();
+  } catch (error) {
+    console.error("Unable to load Messmate data:", error);
+    showToast("Couldn't connect to the backend. Start the server and reload.");
+  }
+}
+
+initialize();

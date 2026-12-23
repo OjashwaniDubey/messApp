@@ -4,17 +4,20 @@ A small, responsive campus dining feedback prototype. Students can rate a meal, 
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the project directory with any static web server, for example:
+Requires Node.js 22.13 or newer. Install no packages; SQLite is provided by Node.
 
 ```sh
-python3 -m http.server 8000
+npm start
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `http://localhost:3000`. Set `PORT` to use a different port.
 
-## Prototype notes
+## Backend
 
-- No build step or third-party JavaScript dependencies.
-- Feedback and committee updates are stored in the browser's local storage; they are not sent to a server or shared across devices.
-- The dashboard starts with sample data so the insights have content on first launch. A submitted rating updates the summary metrics.
-- The sample dashboard dates and seeded ratings are illustrative.
+- `GET /api/health` checks that the server is running.
+- `GET` and `POST /api/feedback` read and submit anonymous meal feedback.
+- `GET` and `POST /api/changes` read and post committee updates.
+- Data is stored in `data/messmate.sqlite`, created automatically on first startup and excluded from Git. The database starts with illustrative sample feedback.
+- Feedback is not associated with a name, student ID, or account. Committee updates are currently unauthenticated, so restrict access before deploying publicly.
+
+Run the API tests with `npm test`.
